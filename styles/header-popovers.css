@@ -19,3 +19,29 @@
   right: 0;
   height: 12px;
 }
+
+.tt-beta-link {
+  color: #14171c;
+  font-family: "Noto Sans SC", "Noto Sans SC Placeholder", sans-serif;
+  font-size: 16px;
+  font-weight: 500;
+  margin-right: 12px;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 180ms ease;
+}
+
+.tt-beta-link:hover,
+.tt-beta-link:focus-visible {
+  color: #316cff;
+}
+
+@media (max-width: 639.98px) {
+  .framer-OPdDt .framer-18lhh23 {
+    width: 188px;
+  }
+
+  .framer-OPdDt .framer-q53ii7-container {
+    width: 100px;
+  }
+}

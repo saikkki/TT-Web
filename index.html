@@ -1020,5 +1020,35 @@ html { font-size: 100%; }</style><div data-framer-root="" class="framer-OPdDt fr
     
     <!-- End of bodyEnd -->
 
+    <script>
+      const placeBetaLink = () => {
+        const navActions = [
+          [".framer-18lhh23", ".framer-q53ii7-container"],
+          [".framer-o09j0f", ".framer-zcriy7-container"]
+        ];
+
+        for (const [actionsSelector, buttonSelector] of navActions) {
+          const actionsGroup = document.querySelector(actionsSelector);
+          const miniProgramButton = actionsGroup?.querySelector(buttonSelector);
+          if (!actionsGroup || !miniProgramButton) continue;
+
+          let betaLink = actionsGroup.querySelector(".tt-beta-link");
+          if (!betaLink) {
+            betaLink = document.createElement("a");
+            betaLink.className = "tt-beta-link";
+            betaLink.href = "http://124.221.171.130/";
+            betaLink.textContent = "加入内测";
+          }
+
+          if (betaLink.nextElementSibling !== miniProgramButton) {
+            actionsGroup.insertBefore(betaLink, miniProgramButton);
+          }
+        }
+      };
+
+      const betaLinkObserver = new MutationObserver(placeBetaLink);
+      betaLinkObserver.observe(document.querySelector("#main"), { childList: true, subtree: true });
+      placeBetaLink();
+    </script>
 
 </body></html>
